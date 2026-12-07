@@ -20,9 +20,8 @@ every source commit is Stuart's.
 
 ## How it is used
 
-- `onslaught-toolkit` (formerly `Onslaught-Career-Editor`) vendors this fork as the submodule
-  `references/Onslaught` (pinned at `c3d8ac4`), treats it as a source reference (`DOCUMENTATION.md`,
-  `AGENTS.md`), and scans the submodule with `npm run test:safety`.
+- `onslaught-toolkit` (formerly `Onslaught-Career-Editor`) references this fork by URL in `README.md`
+  (no longer vendored as a submodule) and runs Python `tools/check.py` for verification.
 - `onslaught-godot` vendors this fork as the submodule `references/Onslaught` (pinned at `c3d8ac4`).
 - `onslaught-preservation` cites source files by GitHub URL at pinned commits `c3d8ac4` and `5352a81`.
 
@@ -36,10 +35,10 @@ snapshot.
   load-bearing citations across the consuming repositories.
 - Useful feature branches and repo-local worktrees are allowed. Push small verified changes to the existing
   origin; do not force-push. An instruction-only change does not advance a consuming source pin.
-- If an authorized task also adopts changed source in `onslaught-toolkit` or `onslaught-godot`, update
-  that consumer's `references/Onslaught` submodule pointer and run its verification checks (such as
-  `npm run test:safety` in `onslaught-toolkit`). Coordinate adoption with the consuming repository's
-  owner; a standalone fork edit does not authorize changing a consumer.
+- If an authorized task also adopts changed source in `onslaught-godot`, update that consumer's
+  `references/Onslaught` submodule pointer and run its verification checks (`python3 tools/check.py`).
+  Coordinate adoption with the consuming repository's owner; a standalone fork edit does not authorize
+  changing a consumer.
 - Never rewrite history here: the submodule pins and URL citations must always resolve. Take upstream changes
   with `git fetch upstream` and a merge of `upstream/main` into `main`, not a rebase (`pull.rebase = false`).
 - Keep `LICENSE` and provenance intact. `onslaught-toolkit` uses `GPL-3.0-only` for code/tools/config
